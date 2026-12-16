@@ -127,7 +127,7 @@ function WorkDetail({
   const title = (doc && doc.title) || item.name
   const banner = doc && doc.banner
   // 有 md 详情时展示完整信息；无 md 时详情页只保留标题 + 统一占位文案
-  const link = doc ? doc.link || item.link : null
+  const link = doc?.link || item.link
   const tags = doc ? doc.tags || item.tags : null
   // 副标题不含年份；标签单独做 badge 展示
   const sub = doc ? [item.meta, doc.role].filter(Boolean).join('  ·  ') : ''
@@ -185,16 +185,7 @@ function WorkDetail({
               </ReactMarkdown>
             </div>
           ) : (
-            // 无 md：演示详情页支持的组件 —— 介绍文本 + 图片/视频占位 + 跳转按钮
-            <>
-              <p className="wk-detail-desc">{data.detailPlaceholder}</p>
-              <div className="wk-detail-ph-img" aria-hidden="true">
-                <span className="wk-detail-ph-img-label">{data.phImageLabel}</span>
-              </div>
-              <span className="wk-detail-link is-ph" role="button" aria-disabled="true">
-                {data.phButtonLabel} <span aria-hidden="true">↗</span>
-              </span>
-            </>
+            <p className="wk-detail-desc">{item.desc}</p>
           )}
 
           {link && (
@@ -213,8 +204,8 @@ function WorkDetail({
   )
 }
 
-export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef: Ref<HTMLElement> }) {
-  const data = WORKS[lang]
+export default function Works({ innerRef }: { innerRef: Ref<HTMLElement> }) {
+  const data = WORKS
   const sections = data.sections
   const count = sections.length
 
@@ -242,7 +233,7 @@ export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef:
       ro.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [count, lang])
+  }, [count])
 
   // px 数值插值（比 vw 字符串更顺）；竖滚行程与横移 1:1
   const x = useTransform(scrollYProgress, [0, 1], [0, -scrollRange])
@@ -263,7 +254,7 @@ export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef:
   }, [active])
 
   return (
-    <section className="works" lang={lang} ref={innerRef}>
+    <section className="works" lang="en" ref={innerRef}>
       <div
         className="wk-gallery"
         ref={galleryRef}
